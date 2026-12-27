@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>Wassup Chat</title>
+
+    <link rel="stylesheet" href="/style.css">
+
+</head>
+
+<body>
+
+    <section class="chat_section">
+
+        <div class="brand">
+
+            <h1>Wassup</h1>
+
+            <div class="user-info">
+
+                <span id="currentUser"></span>
+
+                <button id="logoutBtn">
+                    Logout
+                </button>
+
+            </div>
+
+        </div>
+
+        <div class="message_area" role="log">
+
+        </div>
+
+        <div class="input_area">
+
+            <textarea
+                id="message"
+                rows="2"
+                maxlength="1000"
+                placeholder="Type your message here..."
+                aria-label="Message"
+                disabled
+            ></textarea>
+
+            <button id="sendBtn" disabled>
+                Send
+            </button>
+
+        </div>
+
+    </section>
+
+    <script src="/socket.io/socket.io.js"></script>
+
+    <script src="/client.js"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,186 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+
+    min-height: 100vh;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #f0f2f5;
+
+    padding: 20px;
+}
+
+/* Login card */
+
+.auth-container {
+    width: 100%;
+    max-width: 420px;
+
+    background: white;
+
+    padding: 40px;
+
+    border-radius: 20px;
+
+    box-shadow: 0 10px 35px rgba(0, 0, 0, 0.1);
+
+    text-align: center;
+}
+
+/* Logo */
+
+.logo {
+    width: 65px;
+    height: 65px;
+
+    margin: 0 auto 12px;
+
+    background: #6c63ff;
+    color: white;
+
+    font-size: 34px;
+    font-weight: bold;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    border-radius: 18px;
+}
+
+h1 {
+    color: #6c63ff;
+    font-size: 28px;
+
+    margin-bottom: 25px;
+}
+
+h2 {
+    color: #222;
+    font-size: 24px;
+
+    margin-bottom: 8px;
+}
+
+.subtitle {
+    color: #777;
+    font-size: 14px;
+
+    margin-bottom: 30px;
+}
+
+/* Input fields */
+
+.input-group {
+    text-align: left;
+
+    margin-bottom: 20px;
+}
+
+.input-group label {
+    display: block;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    color: #444;
+
+    margin-bottom: 8px;
+}
+
+.input-group input {
+    width: 100%;
+
+    padding: 14px;
+
+    font-size: 16px;
+
+    border: 1px solid #ddd;
+    border-radius: 10px;
+
+    outline: none;
+
+    transition: 0.2s;
+}
+
+.input-group input:focus {
+    border-color: #6c63ff;
+
+    box-shadow: 0 0 0 3px rgba(108, 99, 255, 0.15);
+}
+
+/* Button */
+
+button {
+    width: 100%;
+
+    padding: 15px;
+
+    background: #6c63ff;
+    color: white;
+
+    font-size: 16px;
+    font-weight: bold;
+
+    border: none;
+    border-radius: 10px;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+button:hover {
+    background: #5148df;
+}
+
+button:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+
+/* Links */
+
+.switch-page {
+    margin-top: 25px;
+
+    color: #666;
+    font-size: 14px;
+}
+
+.switch-page a {
+    color: #6c63ff;
+
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.switch-page a:hover {
+    text-decoration: underline;
+}
+
+/* Error messages */
+
+#error {
+    color: #c62828;
+
+    font-size: 14px;
+
+    margin-bottom: 15px;
+}
+
+@media (max-width: 480px) {
+
+    .auth-container {
+        padding: 25px;
+    }
+
+}

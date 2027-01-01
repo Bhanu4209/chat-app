@@ -3,61 +3,429 @@
 
 <head>
 
+    <!-- Character encoding -->
     <meta charset="UTF-8">
 
-    <meta name="viewport"
-          content="width=device-width, initial-scale=1.0">
+    <!-- Responsive layout for mobile devices -->
+    <meta
+        name="viewport"
+        content="width=device-width, initial-scale=1.0"
+    >
 
-    <title>Wassup Chat</title>
+    <!-- Browser tab title -->
+    <title>Wassup | Messages</title>
 
+    <!-- Main CSS file -->
     <link rel="stylesheet" href="/style.css">
 
 </head>
 
 <body>
 
-    <section class="chat_section">
+    <!-- =========================================
+         MAIN APPLICATION CONTAINER
+    ========================================== -->
 
-        <div class="brand">
+    <main class="app">
 
-            <h1>Wassup</h1>
+        <!-- =====================================
+             LEFT SIDEBAR
+        ====================================== -->
 
-            <div class="user-info">
+        <aside class="sidebar">
 
-                <span id="currentUser"></span>
+            <!-- Application header -->
 
-                <button id="logoutBtn">
+            <div class="sidebar-header">
+
+                <h1>Wassup</h1>
+
+                <!-- Logout button -->
+
+                <button
+                    type="button"
+                    id="logoutBtn"
+                >
                     Logout
                 </button>
 
             </div>
 
-        </div>
 
-        <div class="message_area" role="log">
+            <!-- =================================
+                 CURRENT USER PROFILE
+            ================================== -->
 
-        </div>
+            <div class="my-profile">
 
-        <div class="input_area">
+                <!-- Profile avatar -->
 
-            <textarea
-                id="message"
-                rows="2"
-                maxlength="1000"
-                placeholder="Type your message here..."
-                aria-label="Message"
-                disabled
-            ></textarea>
+                <div class="avatar" id="myAvatar">
+                    W
+                </div>
 
-            <button id="sendBtn" disabled>
-                Send
+                <!-- Logged-in user information -->
+
+                <div>
+
+                    <!-- Username inserted by JavaScript -->
+
+                    <h3 id="currentUser"></h3>
+
+                    <!-- Online status -->
+
+                    <small class="online-text">
+                        Online
+                    </small>
+
+                </div>
+
+            </div>
+
+
+            <!-- =================================
+                 SEARCH REGISTERED USERS
+            ================================== -->
+
+            <div class="search-box">
+
+                <input
+                    type="search"
+                    id="searchUser"
+                    placeholder="Search users..."
+                    aria-label="Search users"
+                    autocomplete="off"
+                >
+
+            </div>
+
+
+            <!-- =================================
+                 CREATE NEW GROUP BUTTON
+            ================================== -->
+
+            <div class="group-actions">
+
+                <button
+                    type="button"
+                    id="newGroupBtn"
+                >
+                    + New Group
+                </button>
+
+            </div>
+
+
+            <!-- =================================
+                 GROUPS SECTION
+            ================================== -->
+
+            <h4 class="section-title">
+                Groups
+            </h4>
+
+            <!--
+                Groups will be dynamically inserted
+                using the renderGroups() function
+                inside client.js
+            -->
+
+            <div id="groupsList"></div>
+
+
+            <!-- =================================
+                 PRIVATE MESSAGES SECTION
+            ================================== -->
+
+            <h4 class="section-title">
+                Messages
+            </h4>
+
+            <!--
+                Registered users will be dynamically
+                inserted using renderUsers()
+            -->
+
+            <div id="usersList"></div>
+
+        </aside>
+
+
+        <!-- =====================================
+             RIGHT CHAT SECTION
+        ====================================== -->
+
+        <section class="chat-section">
+
+            <!-- =================================
+                 WELCOME SCREEN
+            ================================== -->
+
+            <!--
+                This screen appears when no user
+                or group has been selected
+            -->
+
+            <div id="welcomeScreen">
+
+                <!-- Application logo -->
+
+                <div class="welcome-icon">
+                    W
+                </div>
+
+                <h2>Welcome to Wassup</h2>
+
+                <p>
+                    Select a user or group to start chatting
+                </p>
+
+            </div>
+
+
+            <!-- =================================
+                 CHAT WINDOW
+            ================================== -->
+
+            <!--
+                Initially hidden.
+                JavaScript displays this section
+                when a user or group is selected.
+            -->
+
+            <div id="chatWindow" hidden>
+
+                <!-- =============================
+                     CHAT HEADER
+                ============================== -->
+
+                <header class="chat-header">
+
+                    <!-- Mobile back button -->
+
+                    <button
+                        type="button"
+                        id="backBtn"
+                        aria-label="Back to conversations"
+                    >
+                        ←
+                    </button>
+
+
+                    <!--
+                        Selected user's initial
+                        or group icon
+                    -->
+
+                    <div
+                        class="avatar"
+                        id="chatAvatar"
+                    ></div>
+
+
+                    <!-- Selected conversation details -->
+
+                    <div>
+
+                        <!-- Username or group name -->
+
+                        <h3 id="chatUsername"></h3>
+
+                        <!--
+                            Private chat: Online / Offline
+                            Group chat: Number of members
+                        -->
+
+                        <small id="chatStatus"></small>
+
+                    </div>
+
+                </header>
+
+
+                <!-- =============================
+                     MESSAGE DISPLAY AREA
+                ============================== -->
+
+                <!--
+                    Previous messages and live messages
+                    will be displayed here by client.js
+                -->
+
+                <div
+                    class="message_area"
+                    id="messageArea"
+                    role="log"
+                    aria-label="Chat messages"
+                    aria-live="polite"
+                ></div>
+
+
+                <!-- =============================
+                     MESSAGE INPUT AREA
+                ============================== -->
+
+                <div class="input_area">
+
+                    <!-- Message typing box -->
+
+                    <textarea
+                        id="message"
+                        placeholder="Type a message..."
+                        rows="1"
+                        maxlength="1000"
+                        aria-label="Message"
+                        disabled
+                    ></textarea>
+
+
+                    <!-- Send message button -->
+
+                    <button
+                        type="button"
+                        id="sendBtn"
+                        disabled
+                    >
+                        Send
+                    </button>
+
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <!-- =========================================
+         GROUP CREATION POPUP
+    ========================================== -->
+
+    <dialog
+        id="groupModal"
+        aria-labelledby="groupModalTitle"
+    >
+
+        <form id="groupForm">
+
+            <!-- =================================
+                 POPUP HEADER
+            ================================== -->
+
+            <div class="modal-header">
+
+                <h2 id="groupModalTitle">
+                    Create New Group
+                </h2>
+
+                <!-- Close popup -->
+
+                <button
+                    type="button"
+                    id="closeGroupModal"
+                    aria-label="Close group creation"
+                >
+                    ×
+                </button>
+
+            </div>
+
+
+            <!-- =================================
+                 GROUP NAME INPUT
+            ================================== -->
+
+            <div class="group-input">
+
+                <label for="groupName">
+                    Group Name
+                </label>
+
+                <input
+                    type="text"
+                    id="groupName"
+                    placeholder="Enter group name"
+                    maxlength="60"
+                    autocomplete="off"
+                    required
+                >
+
+            </div>
+
+
+            <!-- =================================
+                 SELECT GROUP MEMBERS
+            ================================== -->
+
+            <h4>
+                Select Members
+            </h4>
+
+
+            <!--
+                Shows how many members
+                have been selected
+            -->
+
+            <p
+                id="selectedCount"
+                aria-live="polite"
+            >
+                0 members selected
+            </p>
+
+
+            <!--
+                Registered users with checkboxes
+                will be inserted dynamically by
+                renderGroupMembers() in client.js
+            -->
+
+            <div id="groupMembersList"></div>
+
+
+            <!-- =================================
+                 GROUP ERROR MESSAGE
+            ================================== -->
+
+            <p
+                id="groupError"
+                role="alert"
+            ></p>
+
+
+            <!-- =================================
+                 CREATE GROUP BUTTON
+            ================================== -->
+
+            <button
+                type="submit"
+                id="createGroupBtn"
+            >
+                Create Group
             </button>
 
-        </div>
+        </form>
 
-    </section>
+    </dialog>
+
+
+    <!-- =========================================
+         JAVASCRIPT FILES
+    ========================================== -->
+
+    <!--
+        Load Socket.IO library first
+        for real-time communication
+    -->
 
     <script src="/socket.io/socket.io.js"></script>
+
+    <!--
+        Load frontend JavaScript
+        for private and group messaging
+    -->
 
     <script src="/client.js"></script>
 

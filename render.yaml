@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: wassup-bhanu4209
+    runtime: node
+    plan: free
+    region: singapore
+    branch: master
+    buildCommand: npm ci --prefix cloud --omit=dev
+    startCommand: node cloud/server.js
+    healthCheckPath: /health
+    envVars:
+      - key: NODE_VERSION
+        value: "24"
+      - key: NODE_ENV
+        value: production
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATABASE_URL
+        sync: false
